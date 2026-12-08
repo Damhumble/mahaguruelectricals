@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahaguru Electricals | Electrical & Sanitaryware Store in Vijayawada</title>
+  <meta name="description" content="Authorized dealers for Havells, Polycab, Finolex, Goldmedal, Jaquar, Parryware, Cera, Astral Pipes in 1 Town, Vijayawada." />
+  
+  <!-- Clean Sans-Serif Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>1 Town, Tarapet, Vijayawada • Mon–Sat: 9:00 AM – 9:00 PM | Sun: 10:30 AM – 1:30 PM</span>
+      <div class="top-strip-links">
+        <a href="tel:+919441194573">Call: +91 94411 94573</a>
+        <span>|</span>
+        <a href="https://wa.me/918919895597" target="_blank" rel="noopener">WhatsApp Inquiry</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. STICKY HEADER & NAVIGATION -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      
+      <!-- Brand Logo (MAHAGURU on top, ELECTRICALS underneath) -->
+      <a href="#top" class="brand-logo" onclick="resetCatalogView()">
+        <span class="brand-title">MAHAGURU</span>
+        <span class="brand-subtitle">ELECTRICALS</span>
+      </a>
+
+      <!-- Live Search Bar -->
+      <div class="search-wrapper">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input 
+          type="search" 
+          id="liveSearchInput" 
+          placeholder="Search wires, switches, pipes, brands..." 
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search" hidden>&times;</button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#electricals-section" onclick="resetCatalogView()">Electricals</a>
+        <a href="#sanitaryware-section" onclick="resetCatalogView()">Sanitaryware</a>
+        <a href="#location-section">Location</a>
+        <a href="#contact-section" class="nav-cta">Contact Us</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- 2. CONTINUOUS ROLLING BRAND MARQUEE -->
+  <section class="brand-marquee-section" aria-label="Authorized Brands">
+    <div class="marquee-label">AUTHORIZED DEALERS &amp; STOCKISTS</div>
+    <div class="marquee-wrapper">
+      <div class="marquee-track" id="brandMarqueeTrack">
+        <!-- Populated dynamically via script.js for seamless infinite scrolling -->
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE SEARCH RESULTS CONTAINER (Hidden unless user searches) -->
+  <section id="searchResultsSection" class="catalog-section container" hidden>
+    <div class="section-header">
+      <div>
+        <h2 id="searchResultsTitle">Search Results</h2>
+        <p id="searchResultsCount" class="section-subtitle"></p>
+      </div>
+      <button class="btn-outline" onclick="clearSearch()">Clear Search &times;</button>
+    </div>
+    <div id="searchResultsGrid" class="drilldown-grid"></div>
+  </section>
+
+  <!-- 3. INTERACTIVE DRILL-DOWN VIEW (Opens when any Category Card is clicked) -->
+  <section id="categoryDrilldownView" class="drilldown-section container" hidden>
+    <div class="drilldown-topbar">
+      <button class="btn-back" onclick="resetCatalogView()">
+        &larr; Back to All Categories
+      </button>
+      <span id="drilldownDepartmentBadge" class="dept-badge">Electricals</span>
+    </div>
+
+    <div class="drilldown-header">
+      <div>
+        <h1 id="drilldownTitle">Category Name</h1>
+        <p id="drilldownDesc" class="section-subtitle"></p>
+      </div>
+      <!-- Brand Filter Pills inside Category -->
+      <div id="drilldownBrandFilters" class="brand-filter-pills"></div>
+    </div>
+
+    <!-- Products & Dimensions Grid -->
+    <div id="drilldownProductsGrid" class="drilldown-grid"></div>
+  </section>
+
+  <!-- MAIN CATALOG VIEW (Default Homepage View) -->
+  <main id="mainCatalogView">
+
+    <!-- Clean Retail Hero Banner -->
+    <section class="retail-hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">1 TOWN, VIJAYAWADA • EST. TRUSTED STORE</span>
+          <h1>Complete Electrical &amp; Sanitaryware Solutions Under One Roof</h1>
+          <p>Genuine wholesale &amp; retail supplies for homes, apartments, and commercial projects. Authorized stockists for top national brands with transparent pricing and expert guidance.</p>
+          <div class="hero-actions">
+            <a href="#electricals-section" class="btn-primary">Browse Electricals</a>
+            <a href="#sanitaryware-section" class="btn-secondary">Browse Sanitaryware</a>
+          </div>
+          <div class="hero-trust-row">
+            <div><strong>4.5 ★</strong> Google (32+ Reviews)</div>
+            <span>•</span>
+            <div><strong>4.3 ★</strong> Justdial (56+ Reviews)</div>
+            <span>•</span>
+            <div><strong>28+</strong> Top Brands</div>
+          </div>
+        </div>
+        <div class="hero-quick-cards">
+          <a href="#electricals-section" class="quick-dept-card">
+            <div class="quick-dept-badge">9 Categories</div>
+            <h3>Electrical Division</h3>
+            <p>Wires, LED Lights, Modular Switches, Fans, Geysers, Chandeliers &amp; Switchgears.</p>
+            <span class="quick-link">Explore Electricals &rarr;</span>
+          </a>
+          <a href="#sanitaryware-section" class="quick-dept-card">
+            <div class="quick-dept-badge">4 Categories</div>
+            <h3>Sanitaryware &amp; Plumbing</h3>
+            <p>CPVC/UPVC Pipes, Designer Faucets, Basins, Closets, Showers &amp; Bath Fittings.</p>
+            <span class="quick-link">Explore Sanitaryware &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELECTRICALS SECTION -->
+    <section id="electricals-section" class="catalog-section container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">DEPARTMENT 01</span>
+          <h2>Electricals &amp; Lighting</h2>
+          <p class="section-subtitle">Click any category card to view available brands, product models, and technical dimensions.</p>
+        </div>
+      </div>
+      <div id="electricalsCategoryGrid" class="category-grid">
+        <!-- Populated dynamically from script.js -->
+      </div>
+    </section>
+
+    <hr class="section-divider container" />
+
+    <!-- SANITARYWARE & PLUMBING SECTION (Equally Prominent) -->
+    <section id="sanitaryware-section" class="catalog-section container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">DEPARTMENT 02</span>
+          <h2>Sanitaryware &amp; Plumbing</h2>
+          <p class="section-subtitle">Click any category card to view pipe diameters, faucet models, sanitary fittings, and brands.</p>
+        </div>
+      </div>
+      <div id="sanitarywareCategoryGrid" class="category-grid">
+        <!-- Populated dynamically from script.js -->
+      </div>
+    </section>
+
+    <!-- 4. INSTAGRAM REELS SHOWCASE SECTION -->
+    <section class="instagram-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">IN-STORE SHOWCASE</span>
+            <h2>Latest from @mahaguruelectricals</h2>
+            <p class="section-subtitle">Check out our newest lighting displays, chandeliers, and product arrivals directly from our Vijayawada showroom.</p>
+          </div>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn-outline">Follow on Instagram &nearr;</a>
+        </div>
+
+        <div class="reels-grid">
+          <!-- Reel 1 -->
+          <div class="reel-card">
+            <blockquote 
+              class="instagram-media" 
+              data-instgrm-permalink="https://www.instagram.com/reel/DKZlU_Whhfe/" 
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/reel/DKZlU_Whhfe/" target="_blank" rel="noopener">View Reel 1 on Instagram (@mahaguruelectricals)</a>
+            </blockquote>
+          </div>
+
+          <!-- Reel 2 -->
+          <div class="reel-card">
+            <blockquote 
+              class="instagram-media" 
+              data-instgrm-permalink="https://www.instagram.com/reel/DZpGc0shAoK/" 
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/reel/DZpGc0shAoK/" target="_blank" rel="noopener">View Reel 2 on Instagram (@mahaguruelectricals)</a>
+            </blockquote>
+          </div>
+
+          <!-- Reel 3 -->
+          <div class="reel-card">
+            <blockquote 
+              class="instagram-media" 
+              data-instgrm-permalink="https://www.instagram.com/reel/DWx8Z_2gZzL/" 
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/reel/DWx8Z_2gZzL/" target="_blank" rel="noopener">View Reel 3 on Instagram (@mahaguruelectricals)</a>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOCATION, STORE INFO & CONTACT SECTION -->
+    <section id="location-section" class="store-info-section container">
+      <div id="contact-section" class="store-grid">
+        
+        <!-- Store Details Column -->
+        <div class="store-details-box">
+          <span class="section-kicker">VISIT OUR SHOWROOM</span>
+          <h2>Mahaguru Electricals</h2>
+          <p class="store-tagline">Electrical, Lighting &amp; Plumbing/Sanitaryware Store in 1 Town, Vijayawada</p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Address</strong>
+              <p>72, 73, 11-25, Main Rd, Opposite Jaikishan School (Near Balaji Sweets / Samarangam Chowk), 1 Town, Tarapet, Vijayawada, Andhra Pradesh 520001</p>
+            </div>
+
+            <div class="info-item">
+              <strong>Phone &amp; WhatsApp</strong>
+              <p>
+                Primary: <a href="tel:+919441194573">+91 94411 94573</a><br />
+                Instagram / WhatsApp: <a href="tel:+918919895597">+91 89198 95597</a>
+              </p>
+            </div>
+
+            <div class="info-item">
+              <strong>Store Hours</strong>
+              <p>
+                Monday – Saturday: 9:00 AM – 9:00 PM<br />
+                Sunday: 10:30 AM – 1:30 PM
+              </p>
+            </div>
+
+            <div class="info-item">
+              <strong>Services &amp; Accepted Payments</strong>
+              <div class="service-tags">
+                <span>Credit &amp; Debit Cards</span>
+                <span>UPI / QR Pay</span>
+                <span>Onsite Services</span>
+                <span>Contractor &amp; Bulk Supply</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-action-buttons">
+            <a href="tel:+919441194573" class="btn-primary">Call +91 94411 94573</a>
+            <a href="https://wa.me/918919895597?text=Hello%20Mahaguru%20Electricals,%20I%20would%20like%20to%20enquire%20about%20products." target="_blank" rel="noopener" class="btn-whatsapp">
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded Google Map Column -->
+        <div class="store-map-box">
+          <iframe 
+            title="Mahaguru Electricals Location in 1 Town, Tarapet, Vijayawada"
+            src="https://www.google.com/maps?q=Mahaguru+Electricals,+Main+Rd,+1+Town,+Tarapet,+Vijayawada,+Andhra+Pradesh+520001&output=embed" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6. FOOTER WITH VERIFIED CUSTOMER REVIEWS -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <!-- Verified Reviews Header -->
+      <div class="reviews-header">
+        <div>
+          <h3>Verified Customer Feedback</h3>
+          <p>Trusted by homeowners, electricians, and plumbers across Vijayawada.</p>
+        </div>
+        <div class="rating-badges">
+          <div class="rating-pill">
+            <span class="rating-score">4.5 / 5 ★</span>
+            <span class="rating-source">Google Reviews (32+ Ratings)</span>
+          </div>
+          <div class="rating-pill">
+            <span class="rating-score">4.3 / 5 ★</span>
+            <span class="rating-source">Justdial One Town (56+ Ratings)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Review Cards -->
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Best shop in One Town for complete house wiring and sanitary fittings. Genuine Polycab wires, Goldmedal switches, and Astral pipes available at very reasonable prices."</p>
+          <div class="review-author">— Ramesh K., Verified Google Reviewer</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Huge variety of LED ceiling lights, gate lights, and chandeliers. The staff is very patient and helped us choose the right wattage and sizes for our new flat."</p>
+          <div class="review-author">— Srinivas Rao, Vijayawada</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★☆</div>
+          <p>"One-stop destination near Samarangam Chowk for both electrical and Jaquar/Parryware plumbing items. Saves a lot of time for contractors."</p>
+          <div class="review-author">— Venkat P., Electrical Contractor</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Bought Atomberg BLDC fans and Havells geyser here. Prompt response on WhatsApp and smooth card payment at the counter."</p>
+          <div class="review-author">— Lakshmi N., Verified Buyer</div>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <!-- Footer Bottom Links & Info -->
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <div class="brand-logo footer-logo">
+            <span class="brand-title">MAHAGURU</span>
+            <span class="brand-subtitle">ELECTRICALS</span>
+          </div>
+          <p>72, 73, 11-25, Main Rd, Opp. Jaikishan School, 1 Town, Tarapet, Vijayawada, AP 520001</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Departments</h4>
+          <a href="#electricals-section" onclick="resetCatalogView()">Electricals &amp; Lighting</a>
+          <a href="#sanitaryware-section" onclick="resetCatalogView()">Sanitaryware &amp; Pipes</a>
+          <a href="#location-section">Store Location</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Store Timings</h4>
+          <p>Mon – Sat: 9:00 AM – 9:00 PM</p>
+          <p>Sunday: 10:30 AM – 1:30 PM</p>
+          <p>Ph: +91 94411 94573</p>
+        </div>
+      </div>
+
+      <div class="copyright-bar">
+        <span>&copy; 2026 Mahaguru Electricals, Vijayawada. All rights reserved.</span>
+        <span>Authorized Retail &amp; Wholesale Store</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Official Instagram Embed Script -->
+  <script async src="//www.instagram.com/embed.js"></script>
+  <!-- Store Catalog & Interactive Logic -->
+  <script src="./script.js"></script>
+</body>
+</html>
